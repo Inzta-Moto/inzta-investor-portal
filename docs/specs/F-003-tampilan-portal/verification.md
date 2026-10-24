@@ -25,6 +25,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-011]
+- legacy: true
 
 ### EV-002 — Desktop 1366 px, terang dan gelap
 - command: `npm run dev`, browser pane 1366×900, `/ringkasan`, `/pengembalian?skenario=tahun-kedua`
@@ -35,6 +36,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-001, AC-003, AC-004, AC-013, AC-014]
+- legacy: true
 
 ### EV-003 — HP 360 px
 - command: browser pane 360×780 pada keempat halaman
@@ -45,6 +47,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-002, AC-006, AC-007, AC-008, AC-009]
+- legacy: true
 
 ### EV-004 — Pagination jadwal komisi dan kartu dua kolom
 - command: `next start` dengan emulator, browser pane 360x780 dan 1280x900, halaman `/komisi`
@@ -55,6 +58,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 5c4d4f6
 - covers: [AC-008]
+- legacy: true
 
 ### EV-005 — Audit layar 320, 360, 768, 1024, 1440 px, terang dan gelap
 - command: `next start` dengan emulator, dengan dan tanpa dokumen perjanjian; navigasi bawah, sidebar, Grafik/Tabel, pagination, Keluar
@@ -65,6 +69,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 8aa2e87
 - covers: [AC-001, AC-002]
+- legacy: true
 
 ## Coverage
 

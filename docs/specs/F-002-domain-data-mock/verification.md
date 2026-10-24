@@ -27,6 +27,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013, AC-014]
+- legacy: true
 
 ### EV-002 — Lint, typecheck, build
 - command: `npm run lint && npm run typecheck && npm run build`
@@ -38,6 +39,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-012]
+- legacy: true
 
 ### EV-003 — Review independen dan perbaikannya
 - command: agen `code-reviewer` atas diff, lalu `npm test`
@@ -49,6 +51,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-003, AC-008, AC-014]
+- legacy: true
 
 ## Coverage
 

@@ -1,6 +1,6 @@
 <!-- GENERATED FILE — DO NOT EDIT. Rendered by `npm run adapters:sync`.
 Source: docs/steering/, sdd.config.json.
-source_hash: 70a6e10e6699d555ea2a9dfe267a48c12ab16d01b259719193eeb45e9b01045b -->
+source_hash: 28e35e0328d0ce396c6d8a4936d90393911bde83f7efdc769f13a842bac3a997 -->
 
 # Repository contract: Inzta Investor Portal
 
@@ -11,7 +11,7 @@ Rendered from `docs/steering/` and `sdd.config.json` for humans and coding agent
 ## Read first
 
 1. `docs/context/BRIEF.md` (single entry point; rendered, never hand-edited)
-2. `docs/steering/rules.md`, `docs/steering/tech.md`, `docs/steering/structure.md`, `docs/steering/workflow.md`, `docs/steering/product.md`
+2. The Rules and Tech sections below; the other steering files in the table reach each tool through its rule files, otherwise read one before work on its topic
 3. The active feature under `docs/specs/`: `tasks.md`, then the sections it references
 
 Fallback when `BRIEF.md` is absent: `docs/context/NEW_CHAT_PROTOCOL.md`.
@@ -32,8 +32,6 @@ Fallback when `BRIEF.md` is absent: `docs/context/NEW_CHAT_PROTOCOL.md`.
 | Unknowns | `docs/context/ASSUMPTIONS.md` |
 | Session delta | `docs/handoff/current.md` |
 | Current behavior | code, tests, schema, configuration |
-
-Chat history and provider memory are never a source of truth.
 
 ## Read-only paths
 
@@ -160,185 +158,14 @@ Before adding or replacing a dependency, state the problem it solves, the native
 
 Rules and index changes are versioned files in the repository, reviewed like code, tested in the emulator before deploy. Deploying rules, indexes, or functions to the shared project is a production action that affects the internal dashboard and needs the owner's explicit approval each time. The store's own rules are in `docs/steering/database.md`; the procedure is `docs/runbooks/database-migrations.md`.
 
-## Structure
-
-Where things live and which direction dependencies point. Document only what an agent cannot infer by listing the tree.
-
-### Directory responsibilities
-
-| Path | Responsibility | Rule |
-|---|---|---|
-| `docs/steering/` | canonical project rules, product, stack, structure, workflow | edit by hand; `AGENTS.md` and tool adapters are rendered from it by `npm run adapters:sync` |
-| `docs/specs/F-XXX-name/` | one feature: requirements, system-architecture, design, tasks, verification | `tasks.md` is the master for task status |
-| `docs/adr/` | one decision per record | approved ADRs are never rewritten |
-| `docs/architecture/` | cross-feature boundaries and invariants | module reasoning stays in the feature |
-| `docs/context/` | rendered state, brief, assumptions log | only `ASSUMPTIONS.md` is hand-edited |
-| `docs/handoff/current.md` | session delta | updated at the end of every implementation session |
-| `src/app/(portal)/` | the four investor pages and the session gate | pages render `PortfolioPage`, which checks the session and calls `loadPortfolio()` |
-| `src/app/masuk/` | login page and server actions | the only place that sets or clears the session cookie |
-| `src/lib/investment/` | commission, repayment, sales rules (Pasal 4, 5) | pure, no I/O, `.ts` relative imports, tested with `node --test` |
-| `src/lib/data/` | `InvestorDataSource`, Firestore adapter (Admin SDK), document mapping, TTL cache, `loadPortfolio()` | the only way pages get data and the only place that imports `firebase-admin` (ADR-0003, ADR-0006) |
-| `src/lib/auth/` | investor credentials (scrypt), session token, login attempt limiter | `node:crypto` only; server code |
-| `src/components/portal/` | shell, views, cards, chart, schedules, auto refresh | no data fetching; props in, markup out; `auto-refresh.tsx` only asks the router to re-render |
-| `scripts/emulator/` | emulator fixtures and seed script | never writes outside the emulator |
-| `scripts/auth/` | password hash generator | reads the password from stdin, prints only the hash |
-| `scripts/env/` | `.env.local` writer | prints variable names only; service account key files stay outside the repository |
-| `docs/design/` | design system and clickable prototype (HTML) | the visual source of truth for UI tasks |
-| `src/app/` | routes, layouts, route handlers | Server Components by default; `'use client'` only where state or browser APIs are needed |
-| `src/components/` | shared UI components | no data fetching; props in, markup out |
-| `src/lib/` | domain logic, data access, service facades | framework-free; the only place that talks to the data store |
-| `public/` | static assets | no generated files committed |
-| `src/**/*.test.ts` | tests next to the code they cover | mirrors the source layout |
-
-### Generated paths
-
-Never hand-edit. Listed in `sdd.config.json` under `generated`:
-
-- `docs/context/state.yaml`
-- `docs/context/PROJECT_STATE.md`
-- `docs/context/PROGRESS.md`
-- `docs/context/BRIEF.md`
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `.github/instructions/`, `.kiro/steering/` (only the tools in `sdd.config.json` are written)
-- Project-specific generated code (example: `*.g.dart`, `*.freezed.dart`, generated API clients): none
-
-### Frozen paths
-
-Listed in `sdd.config.json` under `frozen`. Edits need explicit owner approval and an ADR when the freeze is architectural.
-
-- none
-
-### Dependency direction
-
-```text
-ui -> application -> domain <- data
-```
-
-- Inner layers never import outer layers.
-- Framework and provider SDKs stay behind a project-owned boundary.
-- Project-specific rule: hanya `src/lib/data/firestore-source.ts` yang mengimpor `firebase-admin`, dan koleksi `sales` hanya dibaca lewat `SALES_FIELDS`; modul domain di `src/lib/` lainnya menerima data biasa sehingga bisa diuji tanpa Firestore. Paket `firebase` (client SDK) tidak dipakai.
-
-### Naming
-
-- Features: `F-001-short-name`. Tasks: `T-001`. Evidence: `EV-001`. Assumptions: `A-001`. ADRs: `ADR-0001-short-name.md`.
-- Code naming follows the language's standard style guide unless `docs/steering/rules.md` says otherwise.
-
-## Workflow
-
-The spec-driven lifecycle from session start to handoff.
-
-### Start a session
-
-1. Read `docs/context/BRIEF.md`. It is the single entry point: active feature and task, open assumptions, blockers, next action.
-2. If `BRIEF.md` is absent or stale, read in this order: `docs/steering/*.md`, `docs/handoff/current.md`, the active feature's `tasks.md`, then its `requirements.md` and `design.md`.
-3. Confirm branch and worktree match the handoff before editing anything.
-
-### Pick a task
-
-- Take the task the brief names, or the first `planned` task whose `depends_on` are all `done`.
-- Read only the FR ids, design sections, and architecture sections the task references, plus the code it touches.
-- Set `status: in_progress` in `tasks.md`. One task in progress per session. In Claude Code, `/sdd:task T-XXX` builds the task prompt from the brief and the spec and follows it.
-
-### Status transitions
-
-```text
-planned -> in_progress -> review -> done
-                |            |
-                v            v
-             blocked      deferred
-```
-
-- `blocked`: an unresolved decision or assumption; log it in `ASSUMPTIONS.md` and stop the task.
-- `review`: implementation complete, evidence recorded, awaiting review.
-- `done`: reviewed, with at least one `EV-XXX` id in `evidence`.
-- `deferred`: removed from current scope with a reason; never deleted.
-
-Feature status in frontmatter: `draft -> review -> approved -> implementing -> verification -> implemented`, or `superseded`. A feature becomes `implemented` only when every task is `done` or `deferred` and no assumption is `open`.
-
-### Evidence
-
-Every check runs through the commands in `tech.md` and is recorded as an EV block in `verification.md` with command, output excerpt, date, commit, and the AC ids it covers. Claims without evidence are not accepted at review.
-
-### Close a session
-
-1. Review `git diff` and `git status`.
-2. Run the commands in `tech.md`; record evidence.
-3. Update task status in `tasks.md`; run `npm run context:render`, then `npm run context:validate`. After a steering or `sdd.config.json` change, also `npm run adapters:sync`.
-4. Update `docs/handoff/current.md`: objective, changed files, commands and results, uncommitted work, blockers, exact next step. In Claude Code, `/sdd:handoff` writes it and runs render and validate; `/sdd:review`, `/sdd:bug`, and `/sdd:render` fill the review template, open a bug file, and run the three context commands.
-5. Report the next task.
-
-### When to write an ADR
-
-Write one in `docs/adr/` from `docs/_templates/adr.md` when a decision is expensive to reverse, changes a boundary or trust model, introduces or replaces a framework, provider, store, or major dependency, changes a public contract, or will be questioned later. One decision per ADR; supersede, never rewrite.
-
-### Tiers
-
-`lite` is the default: requirements, design, tasks, verification, each within 80 lines. `full` adds `system-architecture.md` and the sections marked `<!-- full-tier -->`, within 200 lines (300 for system architecture). Choose `full` when the feature has shared state, realtime or async communication, external integration, a security boundary, or material scale or cost.
-
-## Product
-
-Short, always-loaded product context. The full product requirements live in `docs/product/prd.md`; this file must agree with it and stays under 120 lines.
-
-### Vision
-
-Inzta Investor Portal adalah portal daring hanya-baca untuk investor PT Inzta Gear Indonesia yang menampilkan laporan penjualan bulanan, rekap komisi, dan progres pengembalian dana investasi selama 24 bulan masa perjanjian.
-
-Portal memberi investor akses tambahan ke hasil penjualan bulanan serta rekap Komisi dan pengembalian Dana Investasi, dengan akun khusus, hanya untuk melihat. Perjanjian tidak lagi mewajibkan dasbor (keputusan Sehan 2026-10-21); portal adalah akses tambahan bagi investor di luar kewajiban kontrak. "Berhasil" berarti investor melihat angka yang sama dengan catatan Inzta, realtime, tanpa bisa membuka dasbor internal atau data per transaksi. Project content (specs, product docs, UI copy) is written in Indonesian; the framework text stays English.
-
-### Personas
-
-- Investor (Pihak Pertama): satu akun, membuka portal dari ponsel atau laptop untuk memantau penjualan bulanan, Komisi, dan sisa dana yang belum kembali. Tidak punya hak instruksi atas usaha (Pasal 8).
-- Admin Inzta: mencatat penjualan di dasbor internal dan pembayaran Komisi serta pengembalian (lokasi pencatatan: A-008). Bukan pengguna portal di M1.
-
-### Core use cases
-
-- UC-001: Investor login, melihat hasil penjualan bulan berjalan dan riwayat per bulan selama 24 bulan.
-- UC-002: Investor melihat Komisi Rp6.400.000 per bulan (flat, 24 bulan) dan status bayar tanggal 25 sampai 26.
-- UC-003: Investor melihat jadwal pengembalian bulan ke-16, 20, 24 dengan nominal yang diinput admin, total dana yang sudah kembali, dan sisanya.
-
-### Non-goals
-
-- Unduh, ekspor, cetak, atau PDF.
-- Akses ke dasbor internal, data per transaksi, data pelanggan, reseller, atau harga modal.
-- Investor mengubah data apa pun; lebih dari satu akun investor.
-
-### Success signals
-
-| Signal | What it tells us | Source |
-|---|---|---|
-| Investor membuka portal minimal sebulan sekali | portal berguna sebagai akses tambahan | konfirmasi Inzta |
-| Angka bulanan portal sama dengan dasbor internal | agregasi benar | uji agregasi, pengecekan admin |
-
-### Constraints that shape product decisions
-
-- Satu database Firestore dengan dasbor internal, realtime (ADR-0001).
-- Investor tidak boleh membaca data mentah. Server portal membaca `sales` hanya empat kolom (tanggal, revenue, harga jual, jumlah) dan mengirim total bulanan ke browser; investor tidak punya akun Firebase (ADR-0006).
-- Nilai yang belum ditetapkan perjanjian tampil "belum ditetapkan", tidak ditebak.
-- Bukti dan rincian kebutuhan: `docs/product/prd.md`, pertanyaan terbuka: `docs/context/ASSUMPTIONS.md`.
-
 ## Conditional rules
 
-Apply the section when the edited path matches its pattern.
+Read the file before editing a path that matches its pattern.
 
-### Database: Firebase (Firestore) (`docs/steering/database.md`) applies to `firestore.rules`, `firestore.indexes.json`, `storage.rules`, `functions/**`
-
-Rules for every change under `firestore.rules`, `firestore.indexes.json`, `storage.rules`, `functions/**`. Generated by `npm run init` from the `firebase` preset; edit freely, it is a steering file.
-
-- Migration tool: Firebase CLI
-- Test locally: `firebase emulators:exec` against the rules file (Firebase CLI not installed in this repository yet)
-- Deploy (production action, owner approval each time): `firebase deploy --only firestore:rules,firestore:indexes`
-- Migration files: `firestore.rules, firestore.indexes.json`
-
-#### Rules
-
-- The Firestore project is shared with `inztamoto-erp-dashboard` (ADR-0001): a rules change here changes what the internal dashboard can read and write. Export the live rules into the repository before the first change (A-003).
-- Firestore has no schema; a document-shape change is a versioned script in the repository, run once per environment, with the run recorded as evidence.
-- Security Rules are the authorization mechanism: every collection has rules, tested with `firebase emulators:exec` before deploy.
-- Indexes live in `firestore.indexes.json`; a composite index created from the console is exported into the file before release.
-- Deploying rules or indexes to a project is a production action that needs owner approval.
-- Mass updates or deletes over a collection need owner approval and an export (`gcloud firestore export`) first.
-
-The full procedure, backfill, and rollback steps are in `docs/runbooks/database-migrations.md`.
+- `docs/steering/database.md` applies to `firestore.rules`, `firestore.indexes.json`, `storage.rules`, `functions/**`: Rules for every change under `firestore.rules`, `firestore.indexes.json`, `storage.rules`, `functions/**`. Generated by `npm run init` from the `firebase` preset; edit freely, it is a steering file.
 
 ## Commands
 
 Project commands: the Commands table in `docs/steering/tech.md` (the Tech section above). Context: `npm run context:render`, then `npm run context:validate`. Adapters: `npm run adapters:sync`.
+
+Without hooks (multi-repository cloud sessions, project threads, tools without hooks): run `npm run sdd -- brief` first, and `npm run sdd -- guard --check` and `npm run sdd -- validate` before claiming done.

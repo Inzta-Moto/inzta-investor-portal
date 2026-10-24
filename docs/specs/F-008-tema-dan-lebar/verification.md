@@ -26,6 +26,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 082e011
 - covers: [AC-001, AC-002]
+- legacy: true
 
 ### EV-002 — Lebar penuh 1920 px
 - command: `next start` dengan emulator, 1920x1000 gelap, empat halaman lewat sidebar
@@ -36,6 +37,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 082e011
 - covers: [AC-003]
+- legacy: true
 
 ## Coverage
 

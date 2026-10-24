@@ -27,6 +27,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-003, AC-004, AC-008, AC-009]
+- legacy: true
 
 ### EV-002 — Alur masuk di browser
 - command: `npm run dev`, `/masuk` dengan kata sandi salah lalu benar
@@ -38,6 +39,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-001, AC-002]
+- legacy: true
 
 ### EV-003 — Gerbang dan keluar
 - command: fetch tanpa cookie ke 4 halaman portal, fetch dengan header RSC, tombol Keluar
@@ -49,6 +51,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-005, AC-006, AC-007]
+- legacy: true
 
 ## Coverage
 

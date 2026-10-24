@@ -23,5 +23,13 @@
     "No blocking IO inside async handlers; use the async driver or run blocking work in a thread.",
     "`ruff check .`, `mypy .`, and `pytest` clean before a task is done.",
     "Dependencies are pinned through the lock file the project chose (pip-tools, uv, or poetry); state which in tech.md."
-  ]
+  ],
+  "generatedPaths": [],
+  "gitignore": [".venv/", "__pycache__/"],
+  "ci": {
+    "setup": [
+      { "name": "Setup Python", "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0", "version": "v7.1.0", "with": { "python-version": "3.12" } }
+    ],
+    "run": ["install", "lint", "typecheck", "test", "build"]
+  }
 }

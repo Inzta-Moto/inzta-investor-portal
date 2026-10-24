@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "sdd": "scripts/sdd/cli.mjs"
+  },
   "scripts": {
     "dev": "next dev --port 3300",
     "build": "next build",
@@ -24,7 +27,8 @@
     "context:archive-handoff": "node scripts/context/archive-handoff.mjs",
     "adapters:sync": "node scripts/adapters/sync.mjs",
     "sdd:init": "node scripts/init/init.mjs",
-    "env:setup": "node scripts/env/setup-local.mjs"
+    "env:setup": "node scripts/env/setup-local.mjs",
+    "sdd": "node scripts/sdd/cli.mjs"
   },
   "dependencies": {
     "firebase-admin": "^14.5.0",

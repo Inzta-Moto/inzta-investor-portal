@@ -26,6 +26,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 73f4f09
 - covers: [AC-001]
+- legacy: true
 
 ### EV-002 — Unit test konfigurasi Firebase
 - command: `npm test`
@@ -36,6 +37,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 73f4f09
 - covers: [AC-003, AC-004]
+- legacy: true
 
 ### EV-003 — Header, meta, dan CSS cetak pada dev server
 - command: `npm run dev` (port 3300), fetch `/` dan inspeksi DOM di browser pane
@@ -46,6 +48,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 73f4f09
 - covers: [AC-002, AC-006, AC-007]
+- legacy: true
 
 ### EV-005 — Format Rupiah PUEBI setelah AC-005 diubah
 - command: `npm test`
@@ -56,6 +59,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 02ba2a8
 - covers: [AC-005]
+- legacy: true
 
 ## Coverage
 

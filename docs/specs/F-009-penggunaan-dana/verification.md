@@ -27,6 +27,7 @@ supersedes: null
 - date: 2026-10-22
 - commit: 215394e
 - covers: [AC-005, AC-007, AC-008, AC-009, AC-010]
+- legacy: true
 
 ### EV-002 — Browser 320 px dan 1280 px (emulator, `next start`)
 - command: preview `inzta-investor-portal-emulator`, buka menu Penggunaan Dana
@@ -40,6 +41,7 @@ supersedes: null
 - date: 2026-10-22
 - commit: 215394e
 - covers: [AC-005, AC-006, AC-009]
+- legacy: true
 
 ### EV-003 — ERP (halaman uji lokal dengan Firestore tiruan)
 - command: kode Investor dan `purchaseFormHTML` dari `inztamoto-erp-dashboard/public/legacy/app-runtime.js` di halaman uji dengan CSS dasbor; `npm run build` di ERP
@@ -53,6 +55,7 @@ supersedes: null
 - date: 2026-10-22
 - commit: inztamoto-erp-dashboard feat/investor-fund-usage
 - covers: [AC-001, AC-002, AC-003, AC-004]
+- legacy: true
 
 ### EV-004 — Menu Belanja Investasi terpisah (revisi klien 2026-10-23)
 - command: portal `npm test`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node --test "src/**/*.itest.ts"`, `npm run typecheck`, `npm run lint`, `npm run build`; ERP `npm run build`, lalu ERP lokal ke emulator Firestore dan Auth (akun uji owner, project `demo-inzta`)
@@ -67,5 +70,6 @@ supersedes: null
 - date: 2026-10-23
 - commit: inztamoto-erp-dashboard 1b0dcac (feat/belanja-investasi); portal feat/F-009-belanja-investasi
 - covers: [AC-001, AC-002, AC-004, AC-005, AC-007, AC-008, AC-009, AC-010]
+- legacy: true
 
 Belum diuji: alur penuh di produksi (admin mencatat di menu Belanja Investasi dasbor asli, lalu daftar muncul di `capital.inzta.id`), termasuk apakah Security Rules produksi mengizinkan `investor_purchases`. AC-003 (peringatan Tanggal Efektif) memakai fungsi yang sama dengan EV-003 dan tidak diuji ulang.

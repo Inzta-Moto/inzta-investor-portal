@@ -26,6 +26,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 775af38
 - covers: [AC-002, AC-003, AC-004, AC-005]
+- legacy: true
 
 ### EV-002 — Browser 320, 360, 1440 px
 - command: `next start` dengan emulator; ganti pilihan Tahun dan Bulan lewat event change
@@ -37,6 +38,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 775af38
 - covers: [AC-001, AC-003, AC-004]
+- legacy: true
 
 ## Coverage
 

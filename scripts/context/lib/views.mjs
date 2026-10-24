@@ -1,5 +1,7 @@
 import YAML from 'yaml';
 
+import { nextTasks } from './next.mjs';
+
 export const GIT_START = '<!-- GENERATED:GIT_FACTS:START -->';
 export const GIT_END = '<!-- GENERATED:GIT_FACTS:END -->';
 const CHARS_PER_TOKEN = 4;
@@ -10,7 +12,8 @@ function banner(model) {
 }
 
 function openAssumptions(model, featureId = null) {
-  return model.assumptions.filter((entry) => entry.status === 'open' && (featureId === null || entry.feature === featureId));
+  // A project-wide assumption (feature: none) applies to every feature, so every brief shows it.
+  return model.assumptions.filter((entry) => entry.status === 'open' && (featureId === null || entry.feature === featureId || entry.feature === 'none'));
 }
 
 function activeFeature(model) {
@@ -97,13 +100,20 @@ function briefSections(model) {
 
   const open = openAssumptions(model, feature ? feature.id : null);
   const assumptions = ['## Open assumptions'];
-  assumptions.push(...(open.length ? open.map((entry) => `- ${entry.id} — ${entry.title}${entry.feature ? ` (${entry.feature})` : ''}`) : ['None.']));
+  assumptions.push(...(open.length ? open.map((entry) => `- ${entry.id} — ${entry.title}${entry.feature === 'none' ? ' (project-wide)' : entry.feature ? ` (${entry.feature})` : ''}`) : ['None.']));
   sections.push({ key: 'assumptions', text: assumptions.join('\n') });
 
   const handoff = ['## Handoff'];
   if (model.handoff.status !== 'active') handoff.push(`Handoff is \`${model.handoff.status}\`.`);
   else handoff.push(model.handoff.nextStep ? `Next step:\n\n${model.handoff.nextStep}` : 'Active handoff without an "Exact next step" section.');
   sections.push({ key: 'handoff', text: handoff.join('\n') });
+
+  const { ready, parallelSafe } = nextTasks(model.features);
+  if (ready.length) {
+    const lines = ['## Ready tasks', ...ready.map((entry) => `- ${entry.feature}/${entry.id} — ${entry.title}${entry.scope?.length ? ` (scope: ${entry.scope.map((pattern) => `\`${pattern}\``).join(', ')})` : ''}`)];
+    lines.push('', `Parallel-safe now: ${parallelSafe.map((entry) => `${entry.feature}/${entry.id}`).join(', ') || 'none (a task needs a scope disjoint from every in_progress or review task)'}`);
+    sections.push({ key: 'ready', text: lines.join('\n') });
+  }
 
   if (feature) {
     const others = feature.tasks.filter((entry) => entry.id !== task?.id && !['done', 'deferred'].includes(entry.status));

@@ -497,5 +497,5 @@ blockers:
   - feature_id: F-011
     task_id: T-004
     title: Migrasi data satu investor
-generated_at: 2026-10-23T04:18:04.037Z
-source_hash: 1c9f44f119ecd6b173df800ff18a3c5d394e0fc190944723dd41d2add92f58dd
+generated_at: 2026-10-24T05:36:01.438Z
+source_hash: 816c4c437ebef5e1ef8f6b56a7d61ff2aa32230e3e756c7ef4d79567e1f11321

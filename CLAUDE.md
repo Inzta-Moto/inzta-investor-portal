@@ -1,6 +1,6 @@
 <!-- GENERATED FILE — DO NOT EDIT. Rendered by `npm run adapters:sync`.
 Source: docs/steering/, sdd.config.json.
-source_hash: 70a6e10e6699d555ea2a9dfe267a48c12ab16d01b259719193eeb45e9b01045b -->
+source_hash: 28e35e0328d0ce396c6d8a4936d90393911bde83f7efdc769f13a842bac3a997 -->
 
 @AGENTS.md
 
@@ -22,13 +22,15 @@ Rendered from `.claude/settings.json` and `.claude/commands/sdd/`.
 | Event | Matcher | Script |
 |---|---|---|
 | SessionStart | `startup\|resume\|compact` | `scripts/hooks/session-start.mjs` |
-| PreToolUse | `Edit\|Write\|MultiEdit` | `scripts/hooks/pre-tool-guard.mjs` |
-| PostToolUse | `Edit\|Write\|MultiEdit` | `scripts/hooks/post-tool-render.mjs` |
+| PreToolUse | `Edit\|Write\|MultiEdit\|NotebookEdit\|Read\|Bash\|PowerShell` | `scripts/hooks/pre-tool-guard.mjs` |
+| PostToolUse | `Edit\|Write\|MultiEdit\|NotebookEdit` | `scripts/hooks/post-tool-render.mjs` |
 | Stop | all | `scripts/hooks/stop-handoff-check.mjs` |
 
 | Command | Description |
 |---|---|
+| `/sdd:adopt` | Onboard an existing codebase - fill steering from the real repository, log pitfalls, propose one bounded first feature |
 | `/sdd:bug <title>` | Open a bug investigation file from the template with the next free BUG id |
+| `/sdd:converge [F-id]` | Compare the code with a feature's acceptance criteria and append a task for every gap |
 | `/sdd:handoff` | Update docs/handoff/current.md from this session, then render and validate |
 | `/sdd:render` | Render context views, sync tool adapters, and validate the repository |
 | `/sdd:review [git-ref]` | Review a diff against the code-review template; read-only |

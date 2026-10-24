@@ -97,5 +97,23 @@
       "docs/architecture/overview.md",
       "docs/context/state.yaml"
     ]
+  },
+  "template": {
+    "version": "2.1.2",
+    "commit": "dac5a7911d243ba2e00af4d4318c54f01dcf76ec",
+    "answers": {
+      "name": "Inzta Investor Portal",
+      "description": "Inzta Investor Portal adalah portal daring hanya-baca untuk investor PT Inzta Gear Indonesia yang menampilkan laporan penjualan bulanan, rekap komisi, dan progres pengembalian dana investasi selama 24 bulan masa perjanjian.",
+      "tier": "full",
+      "app": "nextjs",
+      "db": "firebase",
+      "tools": [
+        "claude",
+        "codex"
+      ],
+      "owner": "VXerys",
+      "lang": "Indonesian",
+      "date": "2026-10-21"
+    }
   }
 }

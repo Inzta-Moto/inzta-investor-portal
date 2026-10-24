@@ -25,6 +25,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 5c4d4f6
 - covers: [AC-007, AC-008, AC-009, AC-010]
+- legacy: true
 
 ### EV-002 — Integrasi Firestore di emulator
 - command: `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node --test "src/**/*.itest.ts"` (isi yang sama dengan `npm run test:emulator`)
@@ -36,6 +37,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 5c4d4f6
 - covers: [AC-001, AC-002, AC-003, AC-006]
+- legacy: true
 
 ### EV-003 — Pembaruan otomatis dan login di HP 360 px
 - command: `next start` dengan emulator, browser pane 360x780; tulis pembayaran dan penjualan baru ke emulator tanpa muat ulang halaman
@@ -47,6 +49,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 5c4d4f6
 - covers: [AC-004, AC-007]
+- legacy: true
 
 ### EV-004 — Tidak ada kolom sensitif di halaman
 - command: periksa HTML `/penjualan` dan payload RSC (`RSC: 1`) dengan data emulator yang berisi pelanggan, kota, reseller, harga modal
@@ -57,6 +60,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: 5c4d4f6
 - covers: [AC-001, AC-010]
+- legacy: true
 
 ### EV-005 — Tanpa dokumen perjanjian dan field rusak
 - command: `npm test`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 node --test "src/**/*.itest.ts"`
@@ -68,6 +72,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: fad9e3c
 - covers: [AC-003]
+- legacy: true
 
 ### EV-006 — Pembacaan hanya-hitung Firestore produksi
 - command: skrip sementara dengan Admin SDK dan `.env.local` (izin Sehan "boleh baca produksi", "silahkan cek"), hanya `count()` dan `select()` empat kolom
@@ -79,6 +84,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: a303fbd
 - covers: [AC-001, AC-002]
+- legacy: true
 
 ### EV-007 — Total bulanan cocok dengan dasbor ERP
 - command: pembandingan manual oleh Sehan antara halaman Penjualan portal dan laporan bulanan dasbor ERP (`database-inzta`)
@@ -89,6 +95,7 @@ supersedes: null
 - date: 2026-10-21
 - commit: dfd84a6
 - covers: [AC-001, AC-002]
+- legacy: true
 
 ## Coverage
 
